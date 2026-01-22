@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        :root {
+            --bg: white;
+            --text: black;
+            --card: #f2f2f2;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            height: 100vh;
+        }
+
+        .sidebar {
+            background-color: var(--card);
+            padding: 20px;
+        }
+
+        .main {
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--card);
+            padding: 20px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <h3>Admin Menu</h3>
+        <p>Dashboard</p>
+        <p>Users</p>
+        <p>Settings</p>
+        <br>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+    <div class="main">
+        <h2>Admin Dashboard</h2>
+
+        <div class="cards">
+            <div class="card">Users: 120</div>
+            <div class="card">Orders: 45</div>
+            <div class="card">Revenue: ₹5000</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Load saved theme
+    let theme = localStorage.getItem("theme");
+
+    if (theme === "dark") {
+        setDark();
+    }
+
+    function toggleTheme() {
+        if (document.body.style.backgroundColor === "black") {
+            setLight();
+            localStorage.setItem("theme", "light");
+        } else {
+            setDark();
+            localStorage.setItem("theme", "dark");
+        }
+    }
+
+    function setDark() {
+        document.documentElement.style.setProperty("--bg", "black");
+        document.documentElement.style.setProperty("--text", "white");
+        document.documentElement.style.setProperty("--card", "#333");
+    }
+
+    function setLight() {
+        document.documentElement.style.setProperty("--bg", "white");
+        document.documentElement.style.setProperty("--text", "black");
+        document.documentElement.style.setProperty("--card", "#f2f2f2");
+    }
+</script>
+
+</body>
+</html>
